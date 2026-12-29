@@ -1,0 +1,25 @@
+{
+  "name": "@memoryfilm/services",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@memoryfilm/contracts": "workspace:*",
+    "@memoryfilm/db": "workspace:*",
+    "@memoryfilm/film": "workspace:*",
+    "@memoryfilm/story": "workspace:*",
+    "@supabase/supabase-js": "2.121.0",
+    "nodemailer": "10.6.7",
+    "stripe": "23.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "*"
+  }
+}

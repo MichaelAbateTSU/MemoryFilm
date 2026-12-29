@@ -1,0 +1,103 @@
+{
+  "ranAt": "2026-12-23T02:32:52.784Z",
+  "machine": "2 CPUs, shared with the load generator and the database",
+  "webMemoryBeforeMb": 421,
+  "results": [
+    {
+      "stage": "steady",
+      "people": 5,
+      "requests": 2861,
+      "perSecond": 238,
+      "p50": 18,
+      "p95": 41,
+      "p99": 54,
+      "failed": 0,
+      "webMemoryMb": 460,
+      "databaseConnections": 8
+    },
+    {
+      "stage": "steady",
+      "people": 20,
+      "requests": 3175,
+      "perSecond": 264,
+      "p50": 72,
+      "p95": 126,
+      "p99": 153,
+      "failed": 0,
+      "webMemoryMb": 479,
+      "databaseConnections": 11
+    },
+    {
+      "stage": "steady",
+      "people": 50,
+      "requests": 3407,
+      "perSecond": 282,
+      "p50": 171,
+      "p95": 265,
+      "p99": 319,
+      "failed": 0,
+      "webMemoryMb": 486,
+      "databaseConnections": 11
+    },
+    {
+      "stage": "steady",
+      "people": 100,
+      "requests": 3383,
+      "perSecond": 279,
+      "p50": 351,
+      "p95": 549,
+      "p99": 681,
+      "failed": 0,
+      "webMemoryMb": 486,
+      "databaseConnections": 11
+    },
+    {
+      "stage": "steady",
+      "people": 200,
+      "requests": 3543,
+      "perSecond": 290,
+      "p50": 639,
+      "p95": 1062,
+      "p99": 3237,
+      "failed": 0,
+      "webMemoryMb": 494,
+      "databaseConnections": 11
+    },
+    {
+      "stage": "burst",
+      "people": 300,
+      "requests": 1703,
+      "perSecond": 315,
+      "p50": 778,
+      "p95": 2011,
+      "p99": 5197,
+      "failed": 0,
+      "webMemoryMb": 494,
+      "databaseConnections": 11
+    },
+    {
+      "stage": "recovery",
+      "people": 5,
+      "requests": 2256,
+      "perSecond": 282,
+      "p50": 16,
+      "p95": 29,
+      "p99": 43,
+      "failed": 0,
+      "webMemoryMb": 601,
+      "databaseConnections": 11
+    },
+    {
+      "stage": "sustained",
+      "people": 20,
+      "requests": 16743,
+      "perSecond": 279,
+      "p50": 68,
+      "p95": 116,
+      "p99": 146,
+      "failed": 0,
+      "webMemoryMb": 525,
+      "databaseConnections": 11
+    }
+  ]
+}

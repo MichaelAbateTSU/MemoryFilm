@@ -1,0 +1,85 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: memoryfilm, POSTGRES_PASSWORD: memoryfilm, POSTGRES_DB: memoryfilm }
+        ports: ["54329:5432"]
+        options: --health-cmd "pg_isready -U memoryfilm" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install -g pnpm@12.30.1
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level high
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm test:integration
+      - run: pnpm build
+  # The customer's journey in three browser engines, against the production build.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install -g pnpm@12.30.1
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run setup
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm build
+      - run: |
+          pnpm serve:local > server.log 2>&1 &
+          timeout 60 bash -c 'until curl -sf http://localhost:3000/api/health; do sleep 1; done'
+          E2E_URL=http://localhost:3000 pnpm test:e2e release
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: browser-failure, path: test-results/, retention-days: 7 }
+  # Slow drills that break things on purpose. Every night, and by hand before a release.
+  drills:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install -g pnpm@12.30.1
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm drill
+      - run: pnpm drill:outage
+      - run: pnpm drill:restore
+      - run: pnpm scenario
+      - run: pnpm loadtest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: drill-results, path: docs/release/drill/, retention-days: 30 }
+  # Renders a film with the shipped browser and encoder, which can differ from the ones used in development.
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infra/Dockerfile --target web -t memoryfilm-web .
+      - run: docker build -f infra/Dockerfile --target worker -t memoryfilm-worker .
+      - run: docker run --rm --shm-size 1g -e ALLOW_DEMO_PROVIDERS=1 memoryfilm-worker node --import tsx src/cli/render-demo.ts --out .data/rosa.mp4

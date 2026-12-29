@@ -1,0 +1,17 @@
+{
+  "name": "@memoryfilm/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./migrate": "./src/migrate-lib.ts",
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@memoryfilm/contracts": "workspace:*",
+    "postgres": "4.3.0"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "tool": "Lighthouse 13.9.1, simulated slow phone and desktop, local production build, idle machine",
+  "rows": [
+    {
+      "page": "desktop-create",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 237,
+      "layoutShift": 0,
+      "blockingMs": 0,
+      "kb": 329
+    },
+    {
+      "page": "desktop-help",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 239,
+      "layoutShift": 0,
+      "blockingMs": 0,
+      "kb": 280
+    },
+    {
+      "page": "desktop-home",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 339,
+      "layoutShift": 0,
+      "blockingMs": 0,
+      "kb": 487
+    },
+    {
+      "page": "desktop-signin",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 226,
+      "layoutShift": 0,
+      "blockingMs": 2,
+      "kb": 291
+    },
+    {
+      "page": "desktop-terms",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 240,
+      "layoutShift": 0,
+      "blockingMs": 0,
+      "kb": 279
+    },
+    {
+      "page": "mobile-create",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 774,
+      "layoutShift": 0,
+      "blockingMs": 82,
+      "kb": 329
+    },
+    {
+      "page": "mobile-help",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 774,
+      "layoutShift": 0,
+      "blockingMs": 160,
+      "kb": 280
+    },
+    {
+      "page": "mobile-home",
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 1339,
+      "layoutShift": 0,
+      "blockingMs": 302,
+      "kb": 487
+    },
+    {
+      "page": "mobile-signin",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 778,
+      "layoutShift": 0,
+      "blockingMs": 68,
+      "kb": 291
+    },
+    {
+      "page": "mobile-terms",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "largestPaintMs": 774,
+      "layoutShift": 0,
+      "blockingMs": 195,
+      "kb": 279
+    }
+  ]
+}

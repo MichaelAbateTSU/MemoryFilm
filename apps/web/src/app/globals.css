@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+/*
+ * The site is a karaoke screen. See DESIGN.md.
+ * Waiting: white letters with a dark outline, or plain ink on a flat color. Said or chosen: cobalt, outlined in white.
+ */
+@theme {
+  --color-stage: #ffaecb;
+  --color-tint: #ffe9f1;
+  --color-sung: #1f38d8;
+  --color-sung-deep: #1425a0;
+  --color-ink: #1a1033;
+  --color-soft: #51456b;
+  --color-line: #d8cde3;
+  --color-alarm: #b0102c;
+  --color-night: #140c29;
+  --font-title: var(--font-rounded), var(--font-plain), 'Arial Rounded MT Bold', sans-serif;
+  --font-sans: var(--font-plain), system-ui, sans-serif;
+  --radius-field: 12px;
+  --radius-panel: 20px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: #fff; color: var(--color-ink); font-family: var(--font-sans); font-weight: 500; line-height: 1.55; accent-color: var(--color-sung); caret-color: var(--color-sung);
+    scrollbar-color: var(--color-sung) transparent; scroll-padding: 1.5rem 0 7rem; -webkit-text-size-adjust: 100%;
+  }
+  body { min-height: 100dvh; display: flex; flex-direction: column; -webkit-tap-highlight-color: rgb(31 56 216 / 0.14); }
+  h1, h2, h3 { font-family: var(--font-title); text-wrap: balance; overflow-wrap: break-word; }
+  h1, h2 { font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; }
+  h3 { font-weight: 800; line-height: 1.25; }
+  fieldset { min-width: 0; }
+  p, li, dd { text-wrap: pretty; }
+  ::selection { background: var(--color-sung); color: #fff; }
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+  button, [role='button'], summary, label:has(input[type='checkbox'], input[type='radio'], input[type='file']) { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; border-radius: 6px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; }
+  h1:focus, h2:focus { outline: none; }
+  dialog::backdrop { background: rgb(20 12 41 / 0.72); }
+  dialog { overscroll-behavior: contain; transition: opacity 0.24s var(--ease-out), transform 0.24s var(--ease-out); }
+  @starting-style { dialog[open] { opacity: 0; transform: translateY(16px); } }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-[16px] px-6 py-2.5 text-center font-title text-[17px] leading-tight font-extrabold transition-[background-color,color,transform] duration-150 active:scale-[0.97] disabled:active:scale-100;
+}
+
+@layer components {
+  /* The white ring is the outline of a sung letter. It shows wherever the button stands on color. */
+  .btn-main { @apply btn bg-sung text-white ring-4 ring-white hover:bg-sung-deep disabled:bg-soft; }
+  .btn-plain { @apply btn border-3 border-ink bg-white text-ink hover:bg-ink hover:text-white disabled:border-soft disabled:bg-white disabled:text-soft; }
+  .btn-alarm { @apply btn bg-alarm text-white hover:bg-ink disabled:bg-soft; }
+  select.field { appearance: none; padding-right: 2.9rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' fill='none' stroke='%231a1033' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 1rem center; }
+  textarea.field { resize: vertical; field-sizing: content; }
+  .btn-quiet { @apply inline-flex min-h-11 items-center gap-1.5 text-[16px] font-bold underline decoration-current/40 transition-colors hover:decoration-current disabled:opacity-60; }
+  .link { @apply font-bold underline; }
+  .field { @apply block w-full rounded-field border-3 border-ink bg-white px-4 py-3 text-[18px] leading-snug text-ink transition-colors placeholder:text-soft focus:border-sung focus:outline-4 focus:outline-offset-0 focus:outline-sung/30; }
+  .choice { @apply flex min-h-14 items-center gap-3 rounded-field border-3 border-soft bg-white px-4 py-2 transition-colors hover:border-ink has-checked:border-sung has-checked:bg-sung has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink; }
+  .choice input { @apply size-5 shrink-0 accent-white outline-none; }
+  .tick { @apply size-6 shrink-0; }
+  .label { @apply mb-1.5 block font-bold; }
+  .hint { @apply mt-1.5 text-[16px] text-soft; }
+  .panel { @apply rounded-panel bg-tint p-5 sm:p-7; }
+  .title-1 { @apply text-[clamp(2rem,1.45rem+2.5vw,3.5rem)]; }
+  .title-2 { @apply text-[clamp(1.55rem,1.35rem+0.9vw,2.1rem)]; }
+  /* Two lines, the first from the left and the second from the right, as lyrics are set. */
+  .duet > :last-child { @apply block text-right; }
+  .duet > :first-child { @apply block; }
+
+  /* ---------- lyrics ---------- */
+  .lyric { @apply font-title font-black text-white; line-height: 1.34; letter-spacing: -0.005em; -webkit-text-stroke: 0.2em var(--color-ink); paint-order: stroke fill; stroke-linejoin: round; }
+  .lyric-flat { @apply font-title font-black text-ink; line-height: 1.12; }
+  .word { position: relative; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+  .word::after {
+    content: attr(data-word); position: absolute; inset: 0; color: var(--color-sung); -webkit-text-stroke: 0.2em #fff; paint-order: stroke fill; stroke-linejoin: round;
+    clip-path: inset(-0.3em 105% -0.3em -0.15em); pointer-events: none;
+  }
+  .is-sung .word::after { clip-path: inset(-0.3em -0.15em); }
+  .is-playing .word::after { animation: sing var(--for) linear var(--at) both; }
+  /* A hidden copy of the words gives each blank its size, in browsers that cannot size a field to its text. */
+  .mirror { display: block; min-width: 1.5ch; min-height: 1.34em; padding-inline: 1px; white-space: pre-wrap; overflow-wrap: break-word; visibility: hidden; }
+  .blank { position: absolute; inset: -0.05em -0.14em -0.14em; width: calc(100% + 0.28em); height: calc(100% + 0.19em); @apply rounded-none border-0 bg-transparent px-[0.14em] pt-[0.05em] pb-[0.14em] outline-none placeholder:text-white placeholder:opacity-100; font: inherit; line-height: inherit; letter-spacing: inherit; -webkit-text-stroke: inherit; paint-order: inherit; stroke-linejoin: inherit; caret-color: #fff; }
+  /* The rule under a blank carries the same outline as the letters. */
+  .blank-line { @apply relative inline-block; }
+  .blank-line::after { content: ''; position: absolute; inset: auto 0 -0.24em; height: 5px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 3px var(--color-ink); pointer-events: none; transition: background-color 0.15s, height 0.15s; }
+  .blank-line:focus-within::after { height: 8px; background: var(--color-sung); box-shadow: 0 0 0 3px #fff; }
+
+  /* The count before a line starts. Used wherever something is on its way. */
+  .count { @apply inline-flex items-center gap-1.5 align-middle; }
+  .count i { @apply block size-3 rounded-full bg-sung ring-2 ring-white; animation: count 1.8s infinite; }
+  .count i:nth-child(2) { animation-delay: 0.45s; }
+  .count i:nth-child(3) { animation-delay: 0.9s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition-duration: 0.01ms !important; }
+    dialog { transform: none !important; }
+    /* Each word still changes color when it is said. It only stops sliding. */
+    .is-playing .word::after { animation-duration: 0.01ms; }
+    .count i { animation: none; }
+  }
+}
+@keyframes sing { to { clip-path: inset(-0.3em -0.15em); } }
+@keyframes count { 0%, 60% { opacity: 1; } 75%, 95% { opacity: 0.2; } }

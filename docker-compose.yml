@@ -1,0 +1,43 @@
+# "pnpm db:up" starts only the database. "docker compose --profile app up --build" runs everything.
+x-app: &app
+  profiles: [app]
+  environment:
+    DATABASE_URL: postgres://memoryfilm:memoryfilm@db:5432/memoryfilm
+    APP_URL: http://localhost:3000
+    APP_SECRET: ${APP_SECRET:-local-compose-secret-change-before-hosting}
+    ALLOW_DEMO_PROVIDERS: "1"
+    OPERATOR_EMAILS: ${OPERATOR_EMAILS:-}
+  volumes: ["data:/app/.data"]
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: memoryfilm
+      POSTGRES_PASSWORD: memoryfilm
+      POSTGRES_DB: memoryfilm
+    ports: ["127.0.0.1:54329:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U memoryfilm"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *app
+    build: { context: ., dockerfile: infra/Dockerfile, target: worker }
+    command: node --import tsx ../../packages/db/src/migrate.ts
+    depends_on: { db: { condition: service_healthy } }
+  web:
+    <<: *app
+    build: { context: ., dockerfile: infra/Dockerfile, target: web }
+    ports: ["3000:3000"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  worker:
+    <<: *app
+    build: { context: ., dockerfile: infra/Dockerfile, target: worker }
+    shm_size: 1gb
+    depends_on: { migrate: { condition: service_completed_successfully } }
+volumes:
+  db:
+  data:

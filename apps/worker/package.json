@@ -1,0 +1,28 @@
+{
+  "name": "@memoryfilm/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts"
+  },
+  "dependencies": {
+    "@memoryfilm/contracts": "workspace:*",
+    "@memoryfilm/db": "workspace:*",
+    "@memoryfilm/film": "workspace:*",
+    "@memoryfilm/services": "workspace:*",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "heic-decode": "2.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "sharp": "0.35.6",
+    "tsx": "4.23.16"
+  },
+  "optionalDependencies": {
+    "sherpa-onnx-node": "1.13.8"
+  }
+}

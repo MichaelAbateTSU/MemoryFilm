@@ -1,0 +1,146 @@
+{
+  "ranAt": "2026-12-29T18:31:01.579Z",
+  "payments": "built-in stand-in, not Stripe",
+  "steps": [
+    {
+      "at": "39s",
+      "check": "1-2. Paid on a phone, browser closed before the reply",
+      "result": {
+        "order": "66b5eff1…",
+        "payment": "pi_demo_…",
+        "cents": 1000,
+        "state": "paid"
+      }
+    },
+    {
+      "at": "39s",
+      "check": "3a. The payment notice repeated three times, plus a forged one",
+      "result": {
+        "replies": [
+          200,
+          200,
+          200
+        ],
+        "forged": 400,
+        "orders": 1,
+        "exports": 1,
+        "jobs": 1
+      }
+    },
+    {
+      "at": "47s",
+      "check": "3b. Worker killed eight seconds into the render, and mail made to fail",
+      "result": {
+        "restarted": true
+      }
+    },
+    {
+      "at": "303s",
+      "check": "3c. Finished by the second worker",
+      "result": {
+        "attempts": 2,
+        "secondsAfterKill": 256,
+        "orders": 1,
+        "exports": 1,
+        "jobs": 1
+      }
+    },
+    {
+      "at": "304s",
+      "check": "4a. Mail failed, and the film stayed available",
+      "result": {
+        "state": "ready"
+      }
+    },
+    {
+      "at": "310s",
+      "check": "5a. Downloaded from a fresh device and inspected",
+      "result": {
+        "video": "h264 1920x1080",
+        "audio": "aac",
+        "seconds": 45.1,
+        "expectedSeconds": 45,
+        "photosInOrder": "8/8",
+        "narrationLevels": [
+          -20.9,
+          -21.5,
+          -21.2,
+          -20.7
+        ],
+        "voice": "speaker-6",
+        "music": "sunday-table",
+        "comment": "The narration in this film is a computer-generated voice. Made with MemoryFilm."
+      }
+    },
+    {
+      "at": "311s",
+      "check": "5b. Someone else cannot open it",
+      "result": {
+        "page": 404,
+        "operatorPage": 404,
+        "api": 404,
+        "download": 404,
+        "signedOut": 401
+      }
+    },
+    {
+      "at": "334s",
+      "check": "4b. Mail went out once it worked again",
+      "result": [
+        "Order MF-2EK8R63F confirmed",
+        "Your film is ready"
+      ]
+    },
+    {
+      "at": "334s",
+      "check": "6. Reconciled with the payment record, jobs and files",
+      "result": {
+        "findings": 0,
+        "orders": 1,
+        "took": 1000,
+        "returned": 0,
+        "processor": {
+          "amountCents": 1000,
+          "refundedCents": 0
+        }
+      }
+    },
+    {
+      "at": "523s",
+      "check": "7a. A film that can never be made stops after three tries",
+      "result": {
+        "order": "a54b792c…",
+        "attempts": 3,
+        "state": "failed",
+        "payment": "paid"
+      }
+    },
+    {
+      "at": "526s",
+      "check": "7b. The buyer sees what happened, and the operator sees the order",
+      "result": {
+        "refundWithoutCode": 403,
+        "caseShown": true,
+        "showsFamilyContent": false
+      }
+    },
+    {
+      "at": "526s",
+      "check": "7c. Refunded by itself after 24 hours, and the books balance",
+      "result": {
+        "state": "refunded",
+        "returned": 1000,
+        "processor": {
+          "amountCents": 1000,
+          "refundedCents": 1000
+        },
+        "totals": {
+          "orders": 2,
+          "took": 2000,
+          "returned": 1000
+        },
+        "findings": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "ranAt": "2026-12-23T02:32:54.997Z",
+  "backupBytes": 62232,
+  "backupMs": 182,
+  "restoreMs": 369,
+  "deletionsRepeated": {
+    "films": 1,
+    "accounts": 1
+  },
+  "paymentsRecovered": 1,
+  "paidOrdersAfter": 2,
+  "urgentFindingsAfter": 0,
+  "notCovered": "A small local database. Hosted backups, their encryption and a copy of the file storage must be checked with the real provider."
+}

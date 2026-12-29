@@ -1,0 +1,75 @@
+{
+  "ranAt": "2026-12-23T02:34:02.967Z",
+  "visitors": 10000,
+  "sales": 300,
+  "orders": 300,
+  "took": 300000,
+  "returned": 9000,
+  "delivered": 300,
+  "films": 300,
+  "retried": 16,
+  "mails": 609,
+  "refunds": 9,
+  "tookUsd": 3000,
+  "returnedUsd": 90,
+  "findings": 0,
+  "waitQuotedAtPeakMinutes": 1204,
+  "visitEventsPerSecond": 4924,
+  "paymentNoticesPerSecond": 463,
+  "waitsInMinutes": [
+    {
+      "workers": 1,
+      "shape": "spread over 14 hours",
+      "p50": 135,
+      "p95": 253,
+      "max": 265,
+      "maxWithOutage": 446,
+      "late": 0
+    },
+    {
+      "workers": 1,
+      "shape": "half of them in 2 hours",
+      "p50": 4,
+      "p95": 392,
+      "max": 432,
+      "maxWithOutage": 613,
+      "late": 0
+    },
+    {
+      "workers": 2,
+      "shape": "spread over 14 hours",
+      "p50": 4,
+      "p95": 4,
+      "max": 4,
+      "maxWithOutage": 185,
+      "late": 0
+    },
+    {
+      "workers": 2,
+      "shape": "half of them in 2 hours",
+      "p50": 4,
+      "p95": 143,
+      "max": 157,
+      "maxWithOutage": 338,
+      "late": 0
+    },
+    {
+      "workers": 4,
+      "shape": "spread over 14 hours",
+      "p50": 4,
+      "p95": 4,
+      "max": 4,
+      "maxWithOutage": 185,
+      "late": 0
+    },
+    {
+      "workers": 4,
+      "shape": "half of them in 2 hours",
+      "p50": 4,
+      "p95": 19,
+      "max": 21,
+      "maxWithOutage": 204,
+      "late": 0
+    }
+  ]
+}

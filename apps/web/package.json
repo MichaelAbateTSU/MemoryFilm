@@ -1,0 +1,35 @@
+{
+  "name": "@memoryfilm/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "next typegen && tsc",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@fontsource/m-plus-2": "6.0.1",
+    "@fontsource/m-plus-rounded-1c": "6.0.1",
+    "@memoryfilm/contracts": "workspace:*",
+    "@memoryfilm/db": "workspace:*",
+    "@memoryfilm/film": "workspace:*",
+    "@memoryfilm/services": "workspace:*",
+    "@memoryfilm/story": "workspace:*",
+    "@remotion/player": "4.0.551",
+    "lucide-react": "1.92.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.5"
+  }
+}

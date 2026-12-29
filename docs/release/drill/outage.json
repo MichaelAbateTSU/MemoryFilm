@@ -1,0 +1,34 @@
+{
+  "ranAt": "2026-12-29T18:40:07.577Z",
+  "steps": [
+    {
+      "check": "No network while typing",
+      "result": {
+        "shown": "Not saved. Trying again…",
+        "savedAfterward": true
+      }
+    },
+    {
+      "check": "No database",
+      "result": {
+        "health": 503,
+        "homePageForNewVisitors": 200,
+        "orderRequest": {
+          "status": 500,
+          "leaksDetails": false
+        },
+        "accountPage": "Something went wrong, with a way to retry",
+        "savedAfterward": true,
+        "healthAfterward": 200
+      }
+    },
+    {
+      "check": "No storage",
+      "result": {
+        "picture": 404,
+        "pictureAfterward": 200,
+        "files": true
+      }
+    }
+  ]
+}

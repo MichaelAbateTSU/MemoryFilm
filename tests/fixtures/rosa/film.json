@@ -1,0 +1,35 @@
+{
+  "notice": "Rosa and Dani are fictional. The pictures are drawn placeholders, not customer photos.",
+  "targetSeconds": 60,
+  "photos": [
+    { "file": "01-rosa-in-the-garden.jpg", "cover": true },
+    { "file": "02-the-extra-plate.jpg", "beat": "opening", "favorite": true },
+    { "file": "03-kitchen-window.jpg", "beat": "opening" },
+    { "file": "04-road-at-night.jpg", "beat": "moment" },
+    { "file": "07-rosa-in-pajamas.jpg", "beat": "moment" },
+    { "file": "05-thermos-of-coffee.jpg", "beat": "moment" },
+    { "file": "06-the-driveway.jpg", "beat": "moment" },
+    { "file": "11-on-the-porch.jpg", "beat": "moment", "favorite": true },
+    { "file": "10-my-own-place.jpg", "beat": "reflection" },
+    { "file": "09-corner-piece.jpg", "beat": "reflection" },
+    { "file": "08-everyone-came.jpg", "beat": "reflection" },
+    { "file": "12-birthday.jpg", "ending": true }
+  ],
+  "draft": {
+    "recipientName": "Mom",
+    "creatorName": "Dani",
+    "pov": "I",
+    "answers": {
+      "habit": "She always put an extra plate on the table in case someone came by.",
+      "moment": "When my car broke down after a late shift, she picked me up in pajamas. She brought a thermos of coffee. We sat in the driveway for twenty minutes talking.",
+      "change": "I started setting an extra plate in my own home."
+    },
+    "dedication": "Happy birthday, Mom. Love, Dani.",
+    "script": [
+      { "beat": "opening", "text": "Mom, you always put an extra plate on the table. Just in case somebody came by." },
+      { "beat": "moment", "text": "I still remember the night my car broke down after work. You came to get me in your pajamas, with a thermos of coffee. When we got home, we sat in the driveway for twenty minutes, just talking." },
+      { "beat": "reflection", "text": "I catch myself doing it now. I set the table in my own place, count the people coming over, and put out one more plate." }
+    ],
+    "settings": { "voice": "june", "music": "kitchen-light", "captions": true, "narration": "voice" }
+  }
+}

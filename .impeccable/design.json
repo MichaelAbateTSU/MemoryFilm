@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T18:07:22Z",
+  "title": "Design System: MemoryFilm",
+  "extensions": {
+    "colorMeta": {
+      "stage": {
+        "role": "secondary",
+        "displayName": "Stage Pink",
+        "canonical": "#ffaecb",
+        "tonalRamp": [
+          "#430a1e",
+          "#85002f",
+          "#c20045",
+          "#ff005b",
+          "#ff3d83",
+          "#ff7aaa",
+          "#ffb2ce",
+          "#fce9f0"
+        ]
+      },
+      "tint": {
+        "role": "secondary",
+        "displayName": "Quiet Pink",
+        "canonical": "#ffe9f1",
+        "tonalRamp": [
+          "#430a1e",
+          "#850030",
+          "#c20046",
+          "#ff005d",
+          "#ff3d84",
+          "#ff7aab",
+          "#ffb2ce",
+          "#fce9f0"
+        ]
+      },
+      "sung": {
+        "role": "primary",
+        "displayName": "Sung Cobalt",
+        "canonical": "#1f38d8",
+        "tonalRamp": [
+          "#11173c",
+          "#111e74",
+          "#182ca9",
+          "#203adf",
+          "#5669e7",
+          "#8b98ee",
+          "#bcc4f5",
+          "#ebedf9"
+        ]
+      },
+      "sung-deep": {
+        "role": "primary",
+        "displayName": "Deep Cobalt",
+        "canonical": "#1425a0",
+        "tonalRamp": [
+          "#10153d",
+          "#0f1b76",
+          "#1628ac",
+          "#1c34e3",
+          "#5365e9",
+          "#8996f0",
+          "#bbc2f6",
+          "#ebedfa"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Violet Ink",
+        "canonical": "#1a1033",
+        "tonalRamp": [
+          "#201735",
+          "#332065",
+          "#4b2e94",
+          "#633dc2",
+          "#886bd1",
+          "#ae9adf",
+          "#d0c5ed",
+          "#f0edf7"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Violet",
+        "canonical": "#51456b",
+        "tonalRamp": [
+          "#24202c",
+          "#3d3451",
+          "#594c76",
+          "#75649b",
+          "#9689b3",
+          "#b7aecb",
+          "#d6d0e1",
+          "#f1f0f4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Pale Violet",
+        "canonical": "#d8cde3",
+        "tonalRamp": [
+          "#261e2e",
+          "#423055",
+          "#61467c",
+          "#7f5ca3",
+          "#9e83b9",
+          "#bdaacf",
+          "#d9cee4",
+          "#f2f0f5"
+        ]
+      },
+      "alarm": {
+        "role": "error",
+        "displayName": "Alarm",
+        "canonical": "#b0102c",
+        "tonalRamp": [
+          "#3e0e17",
+          "#7a0b1e",
+          "#b2102c",
+          "#ea153a",
+          "#ef4d6a",
+          "#f48599",
+          "#f9b9c4",
+          "#faeaed"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#140c29",
+        "tonalRamp": [
+          "#1f1736",
+          "#321e67",
+          "#492c96",
+          "#603ac5",
+          "#8669d3",
+          "#ac98e1",
+          "#cfc4ee",
+          "#f0edf7"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One page title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sections."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Headings inside a section."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Smaller headings inside a section."
+      },
+      "lyric": {
+        "displayName": "Lyric",
+        "purpose": "Words that belong to a film, over a picture."
+      },
+      "large": {
+        "displayName": "Large",
+        "purpose": "Script text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Above every field."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Buttons."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Dialogs, 240 ms."
+      },
+      {
+        "name": "press",
+        "value": "150ms",
+        "purpose": "Hover, focus and press."
+      },
+      {
+        "name": "sing",
+        "value": "linear, for as long as the word is spoken",
+        "purpose": "A word filling with cobalt."
+      },
+      {
+        "name": "count",
+        "value": "1.8s",
+        "purpose": "Three dots while something is on its way."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "The one next step on a screen.",
+      "html": "<button class=\"ds-main\">Make this film</button>",
+      "css": ".ds-main{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:16px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:17px;background:#1f38d8;color:#fff;border:0;box-shadow:0 0 0 4px #fff;transition:background-color .15s,color .15s,transform .15s}.ds-main:hover{background:#1425a0}.ds-main:active{transform:scale(.97)}.ds-main:focus-visible{outline:3px solid #1a1033;outline-offset:4px}"
+    },
+    {
+      "name": "Plain button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "Everything else that needs a button.",
+      "html": "<button class=\"ds-plain\">Add photos</button>",
+      "css": ".ds-plain{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:16px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:17px;background:#fff;color:#1a1033;border:3px solid #1a1033;transition:background-color .15s,color .15s,transform .15s}.ds-plain:hover{background:#1a1033;color:#fff}.ds-plain:active{transform:scale(.97)}.ds-plain:focus-visible{outline:3px solid #1a1033;outline-offset:4px}"
+    },
+    {
+      "name": "Alarm button",
+      "kind": "button",
+      "refersTo": "button-alarm",
+      "description": "Inside a delete confirmation.",
+      "html": "<button class=\"ds-alarm\">Delete this film</button>",
+      "css": ".ds-alarm{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:16px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:17px;background:#b0102c;color:#fff;border:0;transition:background-color .15s,color .15s,transform .15s}.ds-alarm:hover{background:#1a1033}.ds-alarm:active{transform:scale(.97)}.ds-alarm:focus-visible{outline:3px solid #1a1033;outline-offset:4px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text the customer types.",
+      "html": "<label class=\"ds-label\">What do you call them?<input class=\"ds-field\" value=\"Grandpa\"></label>",
+      "css": ".ds-label{display:block;font:700 16px/1.55 'M PLUS 2',sans-serif;color:#1a1033}.ds-field{display:block;width:100%;margin-top:6px;padding:12px 16px;border:3px solid #1a1033;border-radius:12px;font:500 18px/1.4 'M PLUS 2',sans-serif;color:#1a1033;background:#fff}.ds-field:focus{border-color:#1f38d8;outline:4px solid #1f38d84d}"
+    },
+    {
+      "name": "Choice",
+      "kind": "input",
+      "refersTo": "choice",
+      "description": "One of a few options. The whole row is pressed.",
+      "html": "<label class=\"ds-choice\"><input type=\"radio\" name=\"v\" checked>June</label>",
+      "css": ".ds-choice{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:3px solid #51456b;border-radius:12px;background:#fff;color:#1a1033;font:700 18px/1.4 'M PLUS 2',sans-serif}.ds-choice:hover{border-color:#1a1033}.ds-choice:has(:checked){background:#1f38d8;border-color:#1f38d8;color:#fff}.ds-choice:has(:focus-visible){outline:3px solid #1a1033;outline-offset:3px}"
+    },
+    {
+      "name": "Lyric",
+      "kind": "custom",
+      "description": "Words from a film, over a picture. The first is sung, the second is waiting.",
+      "html": "<p class=\"ds-lyric\"><span class=\"ds-sung\">Mom, you always</span><span class=\"ds-wait\">put an extra plate on the table</span></p>",
+      "css": ".ds-lyric{margin:0;padding:24px;background:#9c6338;font:900 36px/1.34 'M PLUS Rounded 1c',sans-serif;paint-order:stroke fill;-webkit-text-stroke:.2em;stroke-linejoin:round}.ds-lyric span{display:block}.ds-sung{color:#1f38d8;-webkit-text-stroke-color:#fff}.ds-wait{text-align:right;color:#fff;-webkit-text-stroke-color:#1a1033}"
+    },
+    {
+      "name": "Count",
+      "kind": "custom",
+      "description": "Something is on its way.",
+      "html": "<span class=\"ds-count\"><i></i><i></i><i></i></span>",
+      "css": ".ds-count{display:inline-flex;gap:6px}.ds-count i{width:12px;height:12px;border-radius:50%;background:#1f38d8;animation:ds-count 1.8s infinite}.ds-count i:nth-child(2){animation-delay:.45s}.ds-count i:nth-child(3){animation-delay:.9s}@keyframes ds-count{0%,60%{opacity:1}75%,95%{opacity:.2}}@media (prefers-reduced-motion:reduce){.ds-count i{animation:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Karaoke Screen",
+    "overview": "A karaoke screen shows plain, enormous words over somebody's pictures, and colors them in as they are said. That is what MemoryFilm sells, so the site is one. Visitors watch a sentence fill in, then type their own over the picture.\n\nThe screen being quoted is the cheerful daylight kind: bubblegum pink, bright cobalt, rounded letters with a fat outline. It is not a neon bar, and it is not a dark cinema. The person using it is making a present for someone they love, usually on a phone.\n\nThe home page is the loud part. Working pages are white, quiet and quick. They keep only the pink header, the letterforms and the one color rule.",
+    "keyCharacteristics": [
+      "Words are the picture. Titles and lyrics are bigger than anything around them.",
+      "Two colors do all the talking: pink is the room, cobalt is what has been said or chosen.",
+      "A pair of lines starts left and ends right, the way lyrics are set.",
+      "Flat. No shadows, gradients or glass.",
+      "Films keep their own look. The site never restyles them."
+    ],
+    "rules": [
+      {
+        "name": "The Said or Waiting Rule",
+        "body": "Cobalt means said, chosen or done. Ink and white mean waiting. If something is cobalt and none of those is true, it is the wrong color. The one exception is the home page band around the example film, which is all cobalt because the whole film is being said.",
+        "section": "colors"
+      },
+      {
+        "name": "The White Outline Rule",
+        "body": "On pink or over a picture, cobalt carries a white outline. On letters it is a stroke. On a button it is a 4 px ring. Very large type, such as the price, is readable without one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sixteen Rule",
+        "body": "Nothing on the site is set under 16 px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Film Type Rule",
+        "body": "Newsreader belongs to the finished film. It never appears on the site outside a video.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use the lyric only for words that are, or will be, in somebody's film.",
+      "Do say what happens in the customer's terms: \"Pay $10 for this film\", \"You were not charged.\"",
+      "Do put outlined white letters over pictures, and plain ink on flat color.",
+      "Do keep words off faces. Make the words smaller before you cover someone.",
+      "Do keep each word changing color when motion is reduced. Only the sliding stops.",
+      "Do say that the example family is made up."
+    ],
+    "donts": [
+      "Don't make a neon bar. No black backgrounds with glowing type, microphones or music notes.",
+      "Don't return to cream paper with a serif, or to a dark cinema with film strips.",
+      "Don't use shadows, gradients, glass, or small capital labels above headings.",
+      "Don't move anything on scroll. Motion belongs to words being said and to things people press.",
+      "Don't claim reviews, customer counts or awards we do not have.",
+      "Don't change `packages/film` to match the site. People paid for the film they previewed."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "990b874f6c60f48e414305859d59a4d225a942d385afa90e2aa519991d39a833"
+  }
+}

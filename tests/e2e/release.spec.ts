@@ -19,6 +19,8 @@ const overflow = (page: Page) => page.evaluate(() => {
   return { wide, cut };
 });
 async function accessible(page: Page, where: string) {
+  // A color sampled halfway through a fade is not one anybody reads.
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).map((a) => a.finished)));
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(violations.map((v) => `${where}: ${v.id} ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 }

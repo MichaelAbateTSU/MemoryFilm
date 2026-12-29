@@ -73,6 +73,8 @@ Not run again: the restore drill, the busy day, the load test and the Docker ima
 
 [Impeccable](https://github.com/pbakaus/impeccable) guided the redesign and checked it. A fresh reviewer that had not built the site returned "fix" with seven problems. All seven were fixed and the tests were run again, but the reviewer did not look a second time. No real buyer has seen it.
 
+GitHub's CI ran for the first time. Its first run failed one accessibility test, because the checker sampled colors in the middle of a 150 ms fade. The page was fine once the fade ended, so the test now waits for it.
+
 **The decision is still yellow.** A new look does not close any of the [open risks](#what-is-still-open).
 
 ## One purchase, from start to finish

@@ -87,6 +87,8 @@ const signIn = async (page: Page, email: string) => {
   await page.getByRole('button', { name: 'Continue' }).click();
 };
 const accessible = async (page: Page, where: string) => {
+  // A color sampled halfway through a fade is not one anybody reads.
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).map((a) => a.finished)));
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   must(violations.length === 0, `${where} breaks accessibility rules: ${violations.map((v) => v.id).join(', ')}`);
 };
